@@ -1,25 +1,26 @@
 """https://adventofcode.com/2026/day/01"""
 
-from typing import List
+from typing import Dict, List
 
 TOP_N = 3
+
 
 def handle_input(input_filename: str) -> List[int]:
     """Get list of ids"""
     with open(input_filename, "r") as f:
         id_list = []
         for line in f:
-            id_list.append(int(line.strip())) 
+            id_list.append(int(line.strip()))
     return id_list
 
 
 def main_func(input_filename: str, version: int) -> int:
     """Multiply ids of most or least common items"""
     id_list = handle_input(input_filename)
-    count_dict = {}
+    count_dict: Dict[int, int] = {}
     for val in id_list:
         count_dict[val] = count_dict.get(val, 0) + 1
-    sorted_dict = sorted(count_dict, key=count_dict.get, reverse=True)
+    sorted_dict = sorted(count_dict, key=lambda k: count_dict[k], reverse=True)
     if version == 1:
         relevant_items = sorted_dict[:TOP_N]
     else:
