@@ -1,6 +1,5 @@
 """https://adventofcode.com/2026/day/02"""
 
-
 PATTERN = "roygbv"
 
 
