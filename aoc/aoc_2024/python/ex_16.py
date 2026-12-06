@@ -25,7 +25,7 @@ class Path:
     score: int
     path: Set[Tuple[POS, str]]
 
-    def __init__(self, score: int, path: Set[Tuple[POS, str]]):
+    def __init__(self, score: int, path: Set[Tuple[POS, str]]) -> None:
         self.score = score
         self.path: Set[Tuple[POS, str]] = path
 
@@ -33,7 +33,7 @@ class Path:
 class Grid:
     """Object representing grid and the ways to walk through it"""
 
-    def __init__(self, input_filename: str, version: int):
+    def __init__(self, input_filename: str, version: int) -> None:
         self.start = (0, 0)
         self.end = (0, 0)
         self.walls = set()

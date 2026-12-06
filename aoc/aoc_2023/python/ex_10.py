@@ -87,7 +87,7 @@ class Graph:
 
     def draw_loop(self) -> None:
         w, h = self.graph_dims()
-        loop_draw = ["." * w] * h
+        loop_draw: List[str] = ["." * w] * h
         for i in range(self.max_dist() + 1):
             from_nodes = [
                 node for node in self.nodes.values() if node.shortest_walk == i

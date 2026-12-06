@@ -66,7 +66,7 @@ def get_regions(grid: List[str]) -> List[Region]:
             )
             while len(queue) > 0:
                 y_cur, x_cur = queue[0]
-                if not (y_cur, x_cur) in perimeters:
+                if (y_cur, x_cur) not in perimeters:
                     neighbors = get_neighbors(y_cur, x_cur, grid)
                     perimeters[(y_cur, x_cur)] = [neighbor[2] for neighbor in neighbors]
                     region.locations.add((y_cur, x_cur))

@@ -14,7 +14,7 @@ def get_eff_ranges(my_range: str) -> List[List[str]]:
     start, end = my_range.split("-")
     if len(start) == len(end):
         return [[start, end]]
-    eff_ranges = []
+    eff_ranges: List[List[str]] = []
     for i in range(len(start), len(end) + 1):
         if i == len(start):
             eff_ranges.append([start, "9" * len(start)])

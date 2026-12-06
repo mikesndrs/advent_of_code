@@ -1,3 +1,4 @@
 advent_of_code.code-workspace
 *.egg-info
 **__pycache__
+.venv/
