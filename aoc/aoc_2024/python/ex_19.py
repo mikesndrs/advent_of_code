@@ -4,7 +4,7 @@ from typing import Dict, List, Set
 
 
 class Beep:
-    def __init__(self, input_filename: str, version: int):
+    def __init__(self, input_filename: str, version: int) -> None:
         self.version = version
         self.towels: Set[str] = set()
         self.count_dict: Dict[str, int] = {}

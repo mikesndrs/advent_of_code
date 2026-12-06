@@ -33,7 +33,7 @@ def main_func(input_filename: str, version: int) -> int:
                 new_num = new_secret_number(num)
                 new_price = num % 10
                 diff_list.append(new_price - price)
-                if len(diff_list) == 4 and (not tuple(diff_list) in encountered):
+                if len(diff_list) == 4 and (tuple(diff_list) not in encountered):
                     profit_dict[tuple(diff_list)] = (
                         profit_dict.get(tuple(diff_list), 0) + new_price
                     )

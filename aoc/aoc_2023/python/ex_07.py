@@ -21,7 +21,7 @@ card_strength = {
     "A": 14,
 }
 
-card_strength_2 = Dict(card_strength, **{"J": 1})
+card_strength_2 = dict(card_strength, **{"J": 1})
 
 
 type_strength = {
@@ -52,7 +52,7 @@ def get_hand_dict(hand: str) -> HAND_DICT:
 def get_hand_type(hand_dict: HAND_DICT, version: int) -> str:
     if version == 2 and "J" in hand_dict.keys() and len(hand_dict) > 1:
         n_jokers = hand_dict.pop("J")
-        key = List(hand_dict.keys())[0]
+        key = list(hand_dict.keys())[0]
         hand_dict[key] = hand_dict.get(key, 0) + n_jokers
     if 5 in hand_dict.values():
         return "five of a kind"
@@ -62,9 +62,9 @@ def get_hand_type(hand_dict: HAND_DICT, version: int) -> str:
         return "full house"
     elif 3 in hand_dict.values():
         return "three of a kind"
-    elif List(hand_dict.values()).count(2) == 2:
+    elif list(hand_dict.values()).count(2) == 2:
         return "two pair"
-    elif List(hand_dict.values()).count(2) == 1:
+    elif list(hand_dict.values()).count(2) == 1:
         return "one pair"
     else:
         return "high card"
@@ -84,7 +84,7 @@ def compare_hand_strengths(i: int, hands: List[str], version: int) -> Tuple[int,
 def sort_by_hand_strength(
     hands: List[str], bids: List[int], version: int
 ) -> Tuple[List[str], List[int]]:
-    idcs = List(range(len(hands)))
+    idcs = list(range(len(hands)))
     sorted_idcs = sorted(
         idcs, key=lambda i: compare_hand_strengths(i, hands, version), reverse=True
     )

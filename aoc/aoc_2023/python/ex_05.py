@@ -11,7 +11,7 @@ def mapping_chain(input_filename: str, version: int) -> int:
     return result
 
 
-def apply_map(map: list[list[int]], values: list[list[int]]):
+def apply_map(map: list[list[int]], values: list[list[int]]) -> list[list[int]]:
     new_values = values.copy()
     result_values = []
     for dest, source, length in map:

@@ -1,4 +1,4 @@
-from distutils.dir_util import copy_tree
+import shutil
 from pathlib import Path
 from unittest.mock import patch
 
@@ -52,7 +52,7 @@ def test_init_no_args(runner, tmpdir):
 def test_init_args(runner, tmpdir):
     """Test whether with arguments works"""
     root = get_project_root()
-    copy_tree(str(root / "aoc" / "templates"), str(Path(tmpdir) / "aoc" / "templates"))
+    shutil.copytree(root / "aoc" / "templates", Path(tmpdir) / "aoc" / "templates")
     target_dir = Path(tmpdir) / "aoc" / "aoc_2025"
     source_dir = root / "aoc" / "aoc_2025"
     (target_dir / "python" / "tests").mkdir(parents=True)

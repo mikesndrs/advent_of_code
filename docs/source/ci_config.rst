@@ -12,7 +12,7 @@ CI Plan
 The AOC CI plan consists of 3 types of jobs:
 
 Linting 
-    Run ``black``, ``flake8``, ``mypy`` and ``isort`` on the aoc code base.
+    Run ``ruff format``, ``ruff check`` and ``ty`` on the aoc code base.
     See :ref:`code style and linting`.
 
     The CI script executed in this job is ``ci/linting.sh``.
