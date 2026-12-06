@@ -6,6 +6,7 @@ POS_LIST = tuple[POS, POS, POS, POS]
 
 
 def handle_input(input_filename: str) -> GRID:
+    """Get set with positions of trees in grid"""
     grid = set()
     with open(input_filename, "r") as f:
         for y, line in enumerate(f.readlines()):
@@ -16,14 +17,17 @@ def handle_input(input_filename: str) -> GRID:
 
 
 def check_grid(grid: GRID, pos_list: POS_LIST) -> bool:
+    """Check if all positions are in grid"""
     return len(set(pos_list) & grid) == len(pos_list)
 
 
 def get_n(grid: GRID) -> int:
+    """Get highest position value in grid"""
     return max([max(x, y) for x, y in grid]) + 1
 
 
 def main_func(input_filename: str, version: int) -> int:
+    """Find number of squares present in grid"""
     grid = handle_input(input_filename)
     res = 0
 
@@ -49,6 +53,7 @@ def main_func(input_filename: str, version: int) -> int:
 
 
 def main() -> None:
+    """Main func"""
     # Part 1
     assert main_func("aoc/aoc_2026/inputs/03_a_test.txt", 1) == 1
     assert main_func("aoc/aoc_2026/inputs/03_b_test.txt", 1) == 2
